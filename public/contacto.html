@@ -98,21 +98,10 @@
             line-height: 1.7;
         }
         
-        .glow-text {
-            animation: pulseGlow 3s ease-in-out infinite;
-        }
-        
-        @keyframes pulseGlow {
-            0%, 100% {
-                text-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.2);
-            }
-            50% {
-                text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.4), 0 0 60px rgba(255, 255, 255, 0.2);
-            }
-        }
-        
-        .text-orange {
-            color: var(--color-secondary);
+        /* Texto destacado en blanco */
+        .text-highlight {
+            color: var(--color-white);
+            font-weight: 600;
         }
         
         /* ========== BOTONES CON HOVER ELEGANTE ========== */
@@ -202,12 +191,26 @@
         .contact-info {
             background: var(--color-white);
             border-radius: var(--border-radius-lg);
-            padding: 2rem;
-            box-shadow: var(--shadow-lg);
-            max-width: 400px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(26, 77, 140, 0.08);
+            border: 2px solid rgba(26, 77, 140, 0.1);
+            max-width: 100%;
             width: 100%;
             flex: 1;
             margin: 0 auto;
+            transition: all 0.4s ease;
+        }
+        
+        .contact-info:hover {
+            border-color: rgba(26, 77, 140, 0.2);
+            box-shadow: 0 8px 32px rgba(26, 77, 140, 0.12);
+        }
+        
+        @media (min-width: 768px) {
+            .contact-info {
+                padding: 2rem;
+                max-width: 400px;
+            }
         }
         
         .contact-info h2 {
@@ -228,7 +231,12 @@
             display: flex;
             gap: 1rem;
             padding: 1.25rem 0;
-            border-bottom: 1px solid var(--color-gray-100);
+            border-bottom: 1px dotted rgba(26, 77, 140, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            padding-left: 0.5rem;
         }
         
         .contact-item:last-child {
@@ -271,19 +279,33 @@
         }
         
         .contact-item-content a:hover {
-            color: var(--color-secondary);
+            color: var(--color-primary-dark);
         }
         
         /* ========== CONTACT FORM ========== */
         .contact-form-wrapper {
             background: var(--color-white);
             border-radius: var(--border-radius-lg);
-            padding: 2rem;
-            box-shadow: var(--shadow-lg);
-            max-width: 400px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(26, 77, 140, 0.08);
+            border: 2px solid rgba(26, 77, 140, 0.1);
+            max-width: 100%;
             width: 100%;
             flex: 1;
             margin: 0 auto;
+            transition: all 0.4s ease;
+        }
+        
+        .contact-form-wrapper:hover {
+            border-color: rgba(26, 77, 140, 0.2);
+            box-shadow: 0 8px 32px rgba(26, 77, 140, 0.12);
+        }
+        
+        @media (min-width: 768px) {
+            .contact-form-wrapper {
+                padding: 2rem;
+                max-width: 400px;
+            }
         }
         
         .contact-form-wrapper h2 {
@@ -309,7 +331,7 @@
         .form-textarea {
             width: 100%;
             padding: 0.875rem 1rem;
-            border: 2px solid var(--color-gray-200);
+            border: 2px solid rgba(26, 77, 140, 0.15);
             border-radius: var(--border-radius-md);
             font-family: inherit;
             font-size: var(--font-size-base);
@@ -318,11 +340,17 @@
             transition: all 0.3s ease;
         }
         
+        .form-input:hover,
+        .form-textarea:hover {
+            border-color: rgba(26, 77, 140, 0.25);
+        }
+        
         .form-input:focus,
         .form-textarea:focus {
             outline: none;
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(26, 77, 140, 0.1);
+            box-shadow: 0 0 0 4px rgba(26, 77, 140, 0.12);
+            background: rgba(26, 77, 140, 0.02);
         }
         
         .form-input::placeholder,
@@ -353,14 +381,33 @@
         /* ========== MAP SECTION ========== */
         .map-section {
             background: var(--color-gray-50);
-            padding: 4rem 0;
+            padding: 3rem 0;
+        }
+        
+        @media (min-width: 768px) {
+            .map-section {
+                padding: 4rem 0;
+            }
         }
         
         .map-wrapper {
             border-radius: var(--border-radius-lg);
             overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            height: 400px;
+            box-shadow: 0 8px 32px rgba(26, 77, 140, 0.12);
+            height: 300px;
+            border: 2px solid rgba(26, 77, 140, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .map-wrapper:hover {
+            border-color: rgba(26, 77, 140, 0.2);
+            box-shadow: 0 12px 40px rgba(26, 77, 140, 0.15);
+        }
+        
+        @media (min-width: 768px) {
+            .map-wrapper {
+                height: 400px;
+            }
         }
         
         .map-wrapper iframe {
@@ -409,18 +456,36 @@
             padding: 1.5rem;
             border-radius: var(--border-radius-md);
             text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s ease;
-            border-top: 3px solid transparent;
+            box-shadow: 0 4px 20px rgba(26, 77, 140, 0.08);
+            transition: all 0.4s ease;
+            border: 2px solid rgba(26, 77, 140, 0.1);
             width: 100%;
             max-width: 280px;
             margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quick-contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
         }
         
         .quick-contact-card:hover {
             transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-top-color: var(--color-primary);
+            box-shadow: 0 12px 40px rgba(26, 77, 140, 0.15);
+            border-color: rgba(26, 77, 140, 0.2);
+        }
+        
+        .quick-contact-card:hover::before {
+            transform: scaleX(1);
         }
         
         .quick-contact-card svg {
@@ -446,7 +511,7 @@
         }
         
         .quick-contact-card a:hover {
-            color: var(--color-secondary);
+            color: var(--color-primary-dark);
         }
         
         /* ========== FOOTER ========== */
@@ -537,7 +602,7 @@
         }
         
         .developer-credit a {
-            color: var(--color-secondary);
+            color: var(--color-primary-light);
             text-decoration: none;
             transition: color 0.3s ease;
         }
@@ -565,7 +630,7 @@
         }
         
         .social-link:hover {
-            background: var(--color-secondary);
+            background: var(--color-primary);
             color: var(--color-white);
             transform: translateY(-3px);
         }
@@ -619,7 +684,7 @@
         }
         
         .scroll-top:hover {
-            background: var(--color-secondary);
+            background: var(--color-primary-dark);
             transform: translateY(-3px);
         }
         
@@ -663,8 +728,127 @@
                 <ul class="nav-list">
                     <li><a href="/" class="nav-link">Inicio</a></li>
                     <li><a href="/nosotros" class="nav-link">Nosotros</a></li>
-                    <li><a href="/productos" class="nav-link">Productos</a></li>
-                    <li><a href="/servicios" class="nav-link">Servicios</a></li>
+                    <li class="nav-dropdown">
+                        <a href="/productos" class="nav-link nav-link-dropdown">
+                            Productos
+                            <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <a href="/productos#maquinas" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                            <path d="M12 12h.01"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Máquinas Lavadoras</span>
+                                        <span class="dropdown-desc">Limpieza industrial de piezas</span>
+                                    </span>
+                                </a>
+                                <a href="/productos#protectores" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Protectores Telescópicos</span>
+                                        <span class="dropdown-desc">Protección para guías y husillos</span>
+                                    </span>
+                                </a>
+                                <a href="/productos#extractores" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Extractores y Cintas</span>
+                                        <span class="dropdown-desc">Manejo de viruta y transporte</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="/servicios" class="nav-link nav-link-dropdown">
+                            Servicios
+                            <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-content">
+                                <a href="/servicios#corte-plasma" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Corte Plasma HD</span>
+                                        <span class="dropdown-desc">Alta definición y precisión</span>
+                                    </span>
+                                </a>
+                                <a href="/servicios#punzonado" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                            <circle cx="15.5" cy="8.5" r="1.5"></circle>
+                                            <circle cx="8.5" cy="15.5" r="1.5"></circle>
+                                            <circle cx="15.5" cy="15.5" r="1.5"></circle>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Punzonado CNC y Plegado</span>
+                                        <span class="dropdown-desc">Corte y conformado de chapa</span>
+                                    </span>
+                                </a>
+                                <a href="/servicios#soldadura" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Armado y Soldadura</span>
+                                        <span class="dropdown-desc">TIG, MIG, electrodo revestido</span>
+                                    </span>
+                                </a>
+                                <a href="/servicios#mecanizado" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Mecanizado</span>
+                                        <span class="dropdown-desc">CNC y convencional</span>
+                                    </span>
+                                </a>
+                                <a href="/servicios#diseno" class="dropdown-item">
+                                    <span class="dropdown-icon">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                            <path d="M2 2l7.586 7.586"></path>
+                                            <circle cx="11" cy="11" r="2"></circle>
+                                        </svg>
+                                    </span>
+                                    <span class="dropdown-text">
+                                        <span class="dropdown-title">Diseño y Adaptaciones</span>
+                                        <span class="dropdown-desc">Ingeniería y desarrollo</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
                     <li><a href="/contacto" class="nav-link active">Contacto</a></li>
                 </ul>
             </nav>
@@ -704,8 +888,8 @@
         <div class="page-hero-overlay gradient-animated" style="background: linear-gradient(135deg, rgba(20, 20, 20, 0.92) 0%, rgba(30, 30, 30, 0.75) 50%, rgba(255, 255, 255, 0.12) 100%); background-size: 200% 200%;"></div>
         
         <div class="page-hero-content">
-            <h1 class="page-hero-title anim-ready fade-up"><span class="glow-text text-reveal">Contacto</span></h1>
-            <p class="page-hero-subtitle anim-ready fade-up">Estamos a su disposición para <span class="text-orange">consultas</span> y <span class="text-orange">cotizaciones</span></p>
+            <h1 class="page-hero-title anim-ready fade-up">Contacto</h1>
+            <p class="page-hero-subtitle anim-ready fade-up">Estamos a su disposición para <span class="text-highlight">consultas</span> y <span class="text-highlight">cotizaciones</span></p>
         </div>
     </section>
 
@@ -730,7 +914,7 @@
                         </div>
                         <div class="contact-item-content">
                             <h4>Dirección</h4>
-                            <p>2 de Septiembre 4724<br>Barrio San Pedro Nolasco<br>Córdoba, Argentina</p>
+                            <p>2 de Septiembre 4724<br>X5017 Córdoba, Argentina</p>
                         </div>
                     </div>
                     
@@ -841,7 +1025,7 @@
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
                     <h4>Visítenos</h4>
-                    <p>2 de Septiembre 4724<br>Córdoba, Argentina</p>
+                    <p>2 de Septiembre 4724<br>X5017 Córdoba, Argentina</p>
                 </div>
                 
                 <div class="quick-contact-card card-hover-lift card-tilt">
@@ -875,14 +1059,14 @@
             
             <div class="map-wrapper anim-ready fade-up">
                 <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.7694095891674!2d-64.21985892441986!3d-31.369444574234597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432a35e00b8d2ab%3A0x8b5c7f9b9e7b7c7c!2s2%20de%20Septiembre%204724%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3406.922915!2d-64.2419496!3d-31.4660984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI3JzU3LjkiUyA2NMKwMTQnMjEuNyJX!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" 
                     width="100%" 
                     height="400" 
                     style="border:0;" 
                     allowfullscreen="" 
                     loading="lazy" 
                     referrerpolicy="no-referrer-when-downgrade"
-                    title="Ubicación Man-Ser">
+                    title="Ubicación Man-Ser - 2 de Septiembre 4724, X5017 Córdoba">
                 </iframe>
             </div>
         </div>
