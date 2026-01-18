@@ -41,7 +41,7 @@
         max-width: 100vw;
     }
     
-    * {
+    *:not(.ticker):not(.ticker *) {
         max-width: 100%;
     }
     

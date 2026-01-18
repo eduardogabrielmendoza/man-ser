@@ -58,26 +58,31 @@
     overflow: hidden;
     border-radius: var(--border-radius-lg);
     box-shadow: var(--shadow-lg);
+    min-height: 300px;
 }
 
-.service-card-image {
+.service-card img {
     width: 100%;
-    height: 250px;
+    height: 100%;
+    min-height: 300px;
     object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
     transition: transform var(--transition-slow);
 }
 
-.service-card:hover .service-card-image {
+.service-card:hover img {
     transform: scale(1.1);
 }
 
 .service-card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 100%);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
     text-align: center;
     padding: var(--spacing-lg);
@@ -115,6 +120,202 @@
 .service-card:hover .service-card-text {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* === Ticker Secundario === */
+.ticker-wrapper-secondary {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    z-index: 10;
+    pointer-events: none;
+    transition: filter var(--transition-base);
+}
+
+.service-card:hover .ticker-wrapper-secondary {
+    filter: blur(4px);
+}
+
+.ticker-secondary span {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 16px !important;
+    color: rgba(160, 160, 160, 0.85) !important;
+    text-transform: none !important;
+    white-space: nowrap;
+    letter-spacing: 0.3px !important;
+    padding-right: 8px;
+}
+
+.ticker.ticker-secondary {
+    animation: scroll-ticker 12s linear infinite !important;
+}
+
+/* Ticker de productos más rápido por ser más largo */
+.ticker.ticker-productos {
+    animation: scroll-ticker 9s linear infinite !important;
+}
+
+/* === Ticker Infinito en Service Cards === */
+.ticker-wrapper-secondary {
+    position: absolute;
+    bottom: 75px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    z-index: 10;
+    pointer-events: none;
+    transition: filter var(--transition-base);
+}
+
+.ticker-wrapper {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    z-index: 10;
+    pointer-events: none;
+    transition: filter var(--transition-base);
+}
+
+.service-card:hover .ticker-wrapper {
+    filter: blur(4px);
+}
+
+.ticker {
+    display: flex;
+    width: fit-content;
+    animation: scroll-ticker 30s linear infinite;
+}
+
+.ticker span {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 900;
+    font-size: 52px;
+    color: #ffffff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    padding-right: 8px;
+}
+
+@keyframes scroll-ticker {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 1024px) {
+    .ticker span {
+        font-size: 42px;
+        padding-right: 8px;
+    }
+    
+    .ticker {
+        animation-duration: 25s;
+    }
+    
+    .ticker-wrapper-secondary {
+        bottom: 65px;
+    }
+    
+    .ticker-secondary span {
+        font-size: 18px !important;
+    }
+    
+    .ticker.ticker-secondary {
+        animation-duration: 15s !important;
+    }
+    
+    .ticker.ticker-productos {
+        animation-duration: 12s !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .ticker-wrapper {
+        bottom: 6px;
+    }
+    
+    .ticker span {
+        font-size: 32px;
+        letter-spacing: 0.5px;
+        padding-right: 8px;
+    }
+    
+    .ticker {
+        animation-duration: 22s;
+    }
+    
+    .ticker-wrapper-secondary {
+        bottom: 52px;
+    }
+    
+    .ticker-secondary span {
+        font-size: 16px !important;
+    }
+    
+    .ticker.ticker-secondary {
+        animation-duration: 13s !important;
+    }
+    
+    .ticker.ticker-productos {
+        animation-duration: 10s !important;
+    }
+    
+    .service-card {
+        min-height: 280px;
+    }
+    
+    .service-card img {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ticker-wrapper {
+        bottom: 4px;
+    }
+    
+    .ticker span {
+        font-size: 26px;
+        letter-spacing: 0.3px;
+        padding-right: 8px;
+    }
+    
+    .ticker {
+        animation-duration: 18s;
+    }
+    
+    .ticker-wrapper-secondary {
+        bottom: 44px;
+    }
+    
+    .ticker-secondary span {
+        font-size: 14px !important;
+    }
+    
+    .ticker.ticker-secondary {
+        animation-duration: 12s !important;
+    }
+    
+    .ticker.ticker-productos {
+        animation-duration: 9s !important;
+    }
+    
+    .service-card {
+        min-height: 250px;
+    }
+    
+    .service-card img {
+        min-height: 250px;
+    }
 }
 
 /* === Clientes Grid === */
