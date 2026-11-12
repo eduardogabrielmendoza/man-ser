@@ -1,93 +1,53 @@
-# Man-Ser
+# MAN-SER
 
-About the Project
+Sitio corporativo de MAN-SER, reconstruido con Nuxt 4 y Vue 3. La experiencia combina una dirección visual industrial editorial, animación con GSAP y una secuencia de 210 cuadros vinculada al scroll.
 
-Man-Ser is a professional website for an industrial machinery company specializing in controlled chip management within the industry. This project showcases modern web development practices with a focus on user experience:
+## Desarrollo local
 
-- 5 complete pages with full navigation (Home, About, Products, Services, Contact)
-- Mobile-First design that is fully responsive
-- Smooth animations and interactive components
-- Accordion/Modal system for content display
-- Image sliders and galleries
-- Professional industrial design aesthetic
-- Contact forms and interactive elements
+Requisitos: Node.js 20 o superior y npm.
 
-Technology Stack
-
-- Server: Node.js with Express
-- Markup: HTML5
-- Styles: Custom CSS with modular architecture
-- Animations: Custom CSS animations and transitions
-- Typography: Inter font family
-- Color Palette: Primary (#1a4d8c), Secondary (#f39c12), Neutral grays
-
-Project Structure
-
-```
-Manser/
-├── public/
-│   ├── index.html              # Homepage with hero and product showcase
-│   ├── nosotros.html          # About page with company values and slideshow
-│   ├── productos.html         # Products catalog with detailed specs
-│   ├── servicios.html         # Services with image galleries
-│   ├── contacto.html          # Contact form and information
-│   ├── css/
-│   │   ├── styles.css         # Global styles and variables
-│   │   ├── components.css     # Reusable component styles
-│   │   ├── animations.css     # Animation definitions
-│   │   ├── responsive.css     # Mobile-first responsive design
-│   │   └── premium.css        # Advanced effects and interactions
-│   ├── js/
-│   │   ├── main.js           # Core functionality
-│   │   ├── animations.js     # Scroll animations
-│   │   └── premium.js        # Advanced interactions
-│   └── images/               # Organized image assets
-├── server.js                  # Express server configuration
-├── package.json              # Dependencies and scripts
-└── railway.toml              # Deployment configuration
+```bash
+npm install
+npm run dev
 ```
 
-Features
+El sitio queda disponible en `http://localhost:3000`.
 
-Interactive Components
-- Accordion system for desktop with modal popups for mobile
-- Image sliders with smooth transitions
-- Hover effects on cards and buttons
-- Interactive navigation with backdrop blur
+## Comandos
 
-Product Pages
-- Washing machines with detailed specifications
-- Telescopic protectors for machinery
-- Chip extractors and conveyor belts
-- Multiple configuration options and technical details
+```bash
+npm run dev                 # servidor local
+npm run typecheck           # validación TypeScript y Vue
+npm run build               # compilación de producción
+npm run preview             # vista previa del build
+npm run optimize:timelapse  # regenera los WebP desde assets/clean_timelapse
+```
 
-Service Pages
-- Plasma cutting services
-- CNC punching and sheet metal bending
-- Mechanical machining
-- Welding and assembly
-- Design and manufacturing adaptations
+## Arquitectura
 
-Responsive Design
-- Mobile-first approach with breakpoints at 480px, 768px, 1024px, 1440px
-- Touch-optimized interactions
-- Adaptive layouts for all screen sizes
-- No horizontal scrolling on mobile devices
+- `app/pages`: Inicio, Nosotros, Productos, Servicios y Contacto.
+- `app/components`: navegación, heroes, galerías, formulario y experiencias interactivas.
+- `app/data`: contenido estructurado de productos, servicios y datos del sitio.
+- `app/assets/css`: sistema visual global y responsive.
+- `server/api/contact.post.ts`: endpoint de contacto validado con Zod.
+- `assets/clean_timelapse`: cuadros originales del timelapse.
+- `public/timelapse`: versiones WebP optimizadas para desktop y móvil.
+- `legacy-static`: implementación anterior preservada como referencia.
 
-Performance Optimizations
-- Lazy loading for images
-- Optimized CSS with minimal specificity
-- Smooth 60fps animations
-- Efficient DOM manipulation
+## Formulario de contacto
 
-Author
+En desarrollo, `/api/contact` utiliza un adaptador local y no envía correo. Para producción se requieren estas variables:
 
-Eduardo Gabriel Mendoza
+```dotenv
+NUXT_SMTP_HOST=
+NUXT_SMTP_PORT=587
+NUXT_SMTP_USER=
+NUXT_SMTP_PASS=
+NUXT_MAIL_TO=man-ser@man-ser.com.ar
+```
 
-- GitHub: @eduardogabrielmendoza
-- Email: eduardogabrielm3ndoza@gmail.com
-- Portfolio: https://portfolio-eduardomendoza.up.railway.app
+El endpoint incorpora validación, honeypot y límite básico por IP. Si SMTP no está configurado en producción, responde con un error explícito sin simular un envío.
 
-License
+## Accesibilidad y movimiento
 
-All rights reserved - Man-Ser 2026
+Las animaciones respetan `prefers-reduced-motion`. La secuencia de scroll ofrece una imagen estática cuando el navegador solicita menos movimiento o ahorro de datos. Menús, pestañas, acordeones, lightbox y formulario son operables con teclado y exponen estados ARIA.
